@@ -23,6 +23,15 @@ public protocol Layout {
   )
 }
 
+extension Layout {
+
+  public func callAsFunction(
+    @ViewBuilder _ content: () -> some View
+  ) -> some View {
+    LayoutView(layout: self, content: content())
+  }
+}
+
 extension Layout where Cache == () {
   func makeCache(subviews: Subviews) -> Cache { () }
 }
@@ -70,15 +79,6 @@ public struct LayoutSubview {
 }
 
 // MARK: - LayoutView
-
-extension Layout {
-
-  public func callAsFunction(
-    @ViewBuilder _ content: () -> some View
-  ) -> some View {
-    LayoutView(layout: self, content: content())
-  }
-}
 
 private struct LayoutView<Content: View, Layout: TerminalUI.Layout>: View {
 
