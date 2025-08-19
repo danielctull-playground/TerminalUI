@@ -57,6 +57,7 @@ public struct LayoutSubview {
 
   private let _sizeThatFits: (ProposedViewSize) -> Size
   private let _place: (Position, ProposedViewSize) -> Void
+  private let values: LayoutValues
 
   fileprivate init(
     sizeThatFits: @escaping (ProposedViewSize) -> Size,
@@ -64,6 +65,7 @@ public struct LayoutSubview {
   ) {
     _sizeThatFits = sizeThatFits
     _place = place
+    values = LayoutValues { _ in nil }
   }
 
   public func sizeThatFits(_ proposal: ProposedViewSize) -> Size {
@@ -76,6 +78,34 @@ public struct LayoutSubview {
   ) {
     _place(position, proposal)
   }
+}
+
+// MARK: - LayoutValueKey
+
+public protocol LayoutValueKey {
+  associatedtype Value
+  static var defaultValue: Value { get }
+}
+
+extension View {
+
+//  public func layoutValue<Key: LayoutValueKey>(
+//    key: Key.Type,
+//    value: Key.Value
+//  ) -> some View {
+//
+//  }
+}
+
+extension LayoutSubview {
+
+  public subscript<Key: LayoutValueKey>(key: Key.Type) -> Key.Value {
+    values.values(key) as? Key.Value ?? key.defaultValue
+  }
+}
+
+private struct LayoutValues {
+  var values: (any LayoutValueKey.Type) -> Any?
 }
 
 // MARK: - LayoutView
