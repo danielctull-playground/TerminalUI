@@ -25,7 +25,7 @@ public protocol Layout {
 }
 
 extension Layout where Cache == () {
-  func makeCache(subviews: Subviews) -> Cache { () }
+  public func makeCache(subviews: Subviews) -> Cache { () }
 }
 
 // MARK: - LayoutSubviews
