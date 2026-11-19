@@ -59,7 +59,6 @@ public struct LayoutSubview {
 
   public func place(at position: Position, proposal: ProposedViewSize) {
     let frame = Rect(origin: position, size: proxy.size(for: proposal))
-    guard frame.size.width > 0, frame.size.height > 0 else { return }
     proxy.place(in: frame)
   }
 }
@@ -128,7 +127,6 @@ private struct LayoutView<Content: View, Layout: TerminalUI.Layout>: PrimitiveVi
       displayList: inputs.graph.rule { _ in
 
         let frame = graph[geometry].frame
-        guard frame.size.width > 0, frame.size.height > 0 else { return .empty }
 
         let subviews = LayoutSubviews(
           raw: graph[content.layoutProxies].map(LayoutSubview.init)
