@@ -4,11 +4,11 @@ import AttributeGraph
 struct StoredLocation<Value> {
 
   private unowned let graph: Graph
-  private let attribute: External<Value>
+  private let attribute: Variable<Value>
 
   init(initialValue: Value, graph: Graph) {
     self.graph = graph
-    attribute = graph.external(of: Value.self)
+    attribute = graph.variable(of: Value.self)
     graph.setValue(of: attribute, to: initialValue)
   }
 

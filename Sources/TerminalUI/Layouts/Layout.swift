@@ -91,7 +91,7 @@ private struct LayoutView<Content: View, Layout: TerminalUI.Layout>: PrimitiveVi
 
     unowned let graph = inputs.graph
 
-    let geometry = graph.external(of: ViewGeometry.self)
+    let geometry = graph.variable(of: ViewGeometry.self)
     graph.setValue(of: geometry, to: .zero)
 
     let content = Content.makeView(
@@ -142,7 +142,7 @@ private struct LayoutView<Content: View, Layout: TerminalUI.Layout>: PrimitiveVi
           cache: &cache
         )
 
-        // Placing the subviews writes each child's geometry external. Reading
+        // Placing the subviews writes each child's geometry variable. Reading
         // `content.displayList` then recomputes.
         layout.placeSubviews(
           in: frame,

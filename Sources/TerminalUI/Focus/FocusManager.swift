@@ -6,7 +6,7 @@ final class FocusManager {
 
   unowned let graph: Graph
   private let root: FocusID
-  private var current: External<FocusID>
+  private var current: Variable<FocusID>
   private var handlers: [FocusID: (KeyPress) -> KeyPress.Result]
   private var order: [FocusID]
 
@@ -15,7 +15,7 @@ final class FocusManager {
     unhandled handler: @escaping (KeyPress) -> KeyPress.Result = { _ in .ignored }
   ) {
     self.graph = graph
-    current = graph.external(of: FocusID.self)
+    current = graph.variable(of: FocusID.self)
     root = FocusID.next
     handlers = [root: handler]
     order = []

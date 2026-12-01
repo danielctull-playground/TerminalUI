@@ -46,7 +46,7 @@ private struct OnChange<Content: View, Value: Equatable>: PrimitiveView {
     inputs: ViewInputs
   ) -> ViewOutputs {
 
-    let observation = inputs.graph.external(of: Observation.self)
+    let observation = inputs.graph.variable(of: Observation.self)
     inputs.graph.setValue(of: observation, to: .uninitialized)
 
     let content = Content.makeView(
