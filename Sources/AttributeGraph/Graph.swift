@@ -186,7 +186,7 @@ extension Graph {
   /// Changes the value of an input, invalidating every attribute computed from
   /// it.
   package func setValue<Value>(
-    of attribute: some Attribute<Value>,
+    of attribute: Variable<Value>,
     to newValue: Value
   ) {
 
