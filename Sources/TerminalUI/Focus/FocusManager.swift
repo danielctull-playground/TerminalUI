@@ -6,7 +6,7 @@ final class FocusManager {
 
   unowned let graph: Graph
   private let root: FocusID
-  private var current: Attribute<FocusID>
+  private var current: External<FocusID>
   private var handlers: [FocusID: (KeyPress) -> KeyPress.Result]
   private var order: [FocusID]
 

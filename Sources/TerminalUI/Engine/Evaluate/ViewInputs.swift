@@ -3,16 +3,16 @@ import AttributeGraph
 public struct ViewInputs {
 
   unowned let graph: Graph
-  let environment: Attribute<EnvironmentValues>
-  let geometry: Attribute<ViewGeometry>
+  let environment: AnyAttribute<EnvironmentValues>
+  let geometry: AnyAttribute<ViewGeometry>
 
   init(
     graph: Graph,
-    environment: Attribute<EnvironmentValues>,
-    geometry: Attribute<ViewGeometry>,
+    environment: some Attribute<EnvironmentValues>,
+    geometry: some Attribute<ViewGeometry>,
   ) {
     self.graph = graph
-    self.environment = environment
-    self.geometry = geometry
+    self.environment = AnyAttribute(environment)
+    self.geometry = AnyAttribute(geometry)
   }
 }

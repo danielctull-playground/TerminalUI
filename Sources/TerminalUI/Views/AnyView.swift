@@ -14,7 +14,7 @@ public struct AnyView: PrimitiveView {
   }
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

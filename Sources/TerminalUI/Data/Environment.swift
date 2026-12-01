@@ -55,7 +55,7 @@ private struct EnvironmentWriter<Content: View, Value>: PrimitiveView {
   let value: Value
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

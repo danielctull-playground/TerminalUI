@@ -3,7 +3,7 @@ import AttributeGraph
 struct Cursor: PrimitiveView {
 
   static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

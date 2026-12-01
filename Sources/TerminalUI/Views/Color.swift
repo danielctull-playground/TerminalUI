@@ -7,7 +7,7 @@ public struct Color: CustomStringConvertible, Equatable, Sendable, PrimitiveView
   let background: GraphicRendition
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

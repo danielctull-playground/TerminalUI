@@ -4,13 +4,17 @@ extension Graph {
   /// Adds an attribute whose value is computed from other attributes.
   package func rule<Value>(
     _ update: @escaping (Graph) -> Value
-  ) -> Attribute<Value> {
-    attribute(Rule(compute: update))
+  ) -> Rule<Value> {
+    Rule(id: attributeID(RuleBody(compute: update)))
   }
 }
 
+package struct Rule<Value>: Attribute {
+  package let id: AttributeID
+}
+
 /// An attribute body that computes its value from other attributes.
-private struct Rule<Value>: AttributeBody {
+private struct RuleBody<Value>: AttributeBody {
 
   let compute: (Graph) -> Value
 

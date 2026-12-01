@@ -1,13 +1,14 @@
 
 /// A typed handle to a value held in a ``Graph``.
-public struct Attribute<Value> {
-  let id: AttributeID
+public protocol Attribute<Value> {
+  associatedtype Value
+  var id: AttributeID { get }
 }
 
 // MARK: - AttributeID
 
 /// A type-erased identifier for a node in a ``Graph``.
-struct AttributeID: ArenaID {
+public struct AttributeID: ArenaID {
   let rawValue: Int
 }
 

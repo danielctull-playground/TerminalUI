@@ -85,7 +85,7 @@ private struct LayoutView<Content: View, Layout: TerminalUI.Layout>: PrimitiveVi
   }
 
   static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

@@ -25,7 +25,7 @@ private struct PreferenceWriter<Content: View, Key: PreferenceKey>: PrimitiveVie
   let value: Key.Value
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 
@@ -67,7 +67,7 @@ private struct PreferenceReader<
   let action: (Key.Value) -> Void
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
     let content = Content.makeView(

@@ -11,7 +11,7 @@ struct SubgraphTests {
     let a = graph.constant(1)
     #expect(graph.subgraph(of: a) == graph.root)
 
-    var b: Attribute<Int>!
+    var b: Constant<Int>!
     let subgraph = graph.subgraph {
       b = graph.constant(2)
     }
@@ -38,8 +38,8 @@ struct SubgraphTests {
 
     let graph = Graph()
 
-    var created: Attribute<Int>!
-    var rule: Attribute<Int>!
+    var created: External<Int>!
+    var rule: Rule<Int>!
     let subgraph = graph.subgraph {
       rule = graph.rule { graph in
         created = graph.external(of: Int.self)
@@ -141,7 +141,7 @@ struct SubgraphTests {
     let a = graph.external(of: Int.self)
     graph.setValue(of: a, to: 1)
 
-    var b: Attribute<Int>!
+    var b: Map<Int>!
     let subgraph = graph.subgraph {
       b = graph.map(a) { $0 * 2 }
     }
@@ -164,7 +164,7 @@ struct SubgraphTests {
     let a = graph.external(of: Int.self)
     graph.setValue(of: a, to: 1)
 
-    var d: Attribute<Int>!
+    var d: Rule<Int>!
     let subgraph = graph.subgraph {
       let b = graph.map(a) { $0 + 1 }
       let c = graph.map(a) { $0 + 2 }
@@ -340,7 +340,7 @@ struct SubgraphTests {
 
       let graph = Graph()
 
-      var rule: Attribute<Int>!
+      var rule: Rule<Int>!
       let subgraph = graph.subgraph {
         rule = graph.rule { graph in
           _ = graph.external(of: Int.self)
@@ -367,7 +367,7 @@ struct SubgraphTests {
 
       // `child` lives in its own subgraph and is only valid while input == 1
       // (models a ForEach row / Optional `.some` branch about to be removed).
-      var child: Attribute<Int>!
+      var child: Rule<Int>!
       let sub = graph.subgraph {
         child = graph.rule { graph in
           precondition(graph[input] == 1, "dead read")

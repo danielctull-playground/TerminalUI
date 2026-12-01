@@ -61,7 +61,7 @@ extension Graph {
   }
 
   /// The subgraph that owns an attribute.
-  package func subgraph<Value>(of attribute: Attribute<Value>) -> Subgraph {
+  package func subgraph<Value>(of attribute: some Attribute<Value>) -> Subgraph {
     Subgraph(id: attributes[attribute.id].subgraph)
   }
 
@@ -170,7 +170,7 @@ extension Graph {
 
 extension Graph {
 
-  func attribute<Body: AttributeBody>(_ body: Body) -> Attribute<Body.Value> {
+  func attributeID(_ body: some AttributeBody) -> AttributeID {
 
     let node = AttributeNode(
       value: .uninitialized,
@@ -180,13 +180,13 @@ extension Graph {
 
     let id = attributes.insert(node)
     subgraphs[currentSubgraph].attributes.append(id)
-    return Attribute(id: id)
+    return id
   }
 
   /// Changes the value of an input, invalidating every attribute computed from
   /// it.
   package func setValue<Value>(
-    of attribute: Attribute<Value>,
+    of attribute: some Attribute<Value>,
     to newValue: Value
   ) {
 
@@ -209,7 +209,7 @@ extension Graph {
   }
 
   /// Reads the value of an attribute.
-  package subscript<Value>(attribute: Attribute<Value>) -> Value {
+  package subscript<Value>(attribute: some Attribute<Value>) -> Value {
 
     let value = evaluate(attribute.id)
 

@@ -27,7 +27,7 @@ extension Either: DynamicView {
 
   static func childInfo(
     graph: Graph,
-    view: Attribute<Self>
+    view: some Attribute<Self>
   ) -> ID {
     switch graph[view].value {
     case .first: .first
@@ -38,7 +38,7 @@ extension Either: DynamicView {
   static func makeChildView(
     graph: Graph,
     id: ID,
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

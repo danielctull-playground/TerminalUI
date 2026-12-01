@@ -9,7 +9,7 @@ public struct Text: PrimitiveView {
   }
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 
@@ -46,7 +46,7 @@ public struct Text: PrimitiveView {
 
   static private func size(
     for proposal: ProposedViewSize,
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> Size {
     let size = proposal.replacingUnspecifiedDimensions()

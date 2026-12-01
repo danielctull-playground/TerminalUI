@@ -5,13 +5,17 @@ extension Graph {
   ///
   /// - Parameter value: The value to insert.
   /// - Returns: The attribute handle to use for future access.
-  package func constant<Value>(_ value: Value) -> Attribute<Value> {
-    attribute(Constant(value: value))
+  package func constant<Value>(_ value: Value) -> Constant<Value> {
+    Constant(id: attributeID(ConstantBody(value: value)))
   }
 }
 
+package struct Constant<Value>: Attribute {
+  package let id: AttributeID
+}
+
 /// An attribute body whose value never changes.
-private struct Constant<Value>: AttributeBody {
+private struct ConstantBody<Value>: AttributeBody {
 
   let value: Value
 
