@@ -1,6 +1,19 @@
+
+extension Graph {
+
+  /// Adds an attribute whose value is transformed from the value of the given
+  /// input attribute.
+  package func map<each Input, Output>(
+    _ input: repeat Attribute<each Input>,
+    transform: @escaping (repeat each Input) -> Output
+  ) -> Attribute<Output> {
+    attribute(Map(input: (repeat each input), transform: transform))
+  }
+}
+
 /// An attribute body whose value is transformed from the value of the given
 /// input attribute.
-struct Map<each Input, Output>: AttributeBody {
+private struct Map<each Input, Output>: AttributeBody {
 
   /// The attribute supplying the input value.
   let input: (repeat Attribute<each Input>)

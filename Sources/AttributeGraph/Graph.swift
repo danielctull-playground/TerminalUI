@@ -183,38 +183,6 @@ extension Graph {
     return Attribute(id: id)
   }
 
-  /// Adds an attribute whose value never changes.
-  ///
-  /// - Parameter value: The value to insert.
-  /// - Returns: The attribute handle to use for future access.
-  package func constant<Value>(_ value: Value) -> Attribute<Value> {
-    attribute(Constant(value: value))
-  }
-
-  /// Adds an attribute whose value is computed from other attributes.
-  package func rule<Value>(
-    _ update: @escaping (Graph) -> Value
-  ) -> Attribute<Value> {
-    attribute(Rule(compute: update))
-  }
-
-  /// Adds an attribute whose value is transformed from the value of the given
-  /// input attribute.
-  package func map<each Input, Output>(
-    _ input: repeat Attribute<each Input>,
-    transform: @escaping (repeat each Input) -> Output
-  ) -> Attribute<Output> {
-    attribute(Map(input: (repeat each input), transform: transform))
-  }
-
-  /// Adds a source attribute whose value is supplied from outside the graph.
-  ///
-  /// This attribute is created with no value, it must be given one with
-  /// ``setValue(of:to:)`` before it is read.
-  package func external<Value>(of type: Value.Type) -> Attribute<Value> {
-    attribute(External())
-  }
-
   /// Changes the value of an input, invalidating every attribute computed from
   /// it.
   package func setValue<Value>(
