@@ -18,8 +18,7 @@ package struct Renderer<Content: View, Screen: TerminalUI.Screen> {
 
     var values = EnvironmentValues()
     values.focusManager = FocusManager(graph: graph)
-    let environment = graph.variable(of: EnvironmentValues.self)
-    graph.setValue(of: environment, to: values)
+    let environment = graph.variable(values)
 
     geometry = AnyAttribute(graph.map(environment) {
       ViewGeometry(frame: Rect(origin: .origin, size: $0.windowSize.size))

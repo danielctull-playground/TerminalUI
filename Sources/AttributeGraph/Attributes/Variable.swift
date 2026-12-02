@@ -8,6 +8,10 @@ extension Graph {
   package func variable<Value>(of type: Value.Type) -> Variable<Value> {
     Variable(id: attributeID(VariableBody<Value>()))
   }
+
+  package func variable<Value>(_ value: Value) -> Variable<Value> {
+    Variable(id: attributeID(value))
+  }
 }
 
 package struct Variable<Value>: Attribute {

@@ -8,8 +8,7 @@ struct StoredLocation<Value> {
 
   init(initialValue: Value, graph: Graph) {
     self.graph = graph
-    attribute = graph.variable(of: Value.self)
-    graph.setValue(of: attribute, to: initialValue)
+    attribute = graph.variable(initialValue)
   }
 
   var value: Value {

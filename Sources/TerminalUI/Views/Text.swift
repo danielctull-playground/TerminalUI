@@ -14,8 +14,7 @@ public struct Text: PrimitiveView {
   ) -> ViewOutputs {
 
     unowned let graph = inputs.graph
-    let geometry = graph.variable(of: ViewGeometry.self)
-    graph.setValue(of: geometry, to: .zero)
+    let geometry = graph.variable(ViewGeometry.zero)
 
     return ViewOutputs(
       preferenceValues: inputs.graph.constant(.empty),

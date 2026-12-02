@@ -183,6 +183,19 @@ extension Graph {
     return id
   }
 
+  func attributeID(_ value: Any) -> AttributeID {
+
+    let node = AttributeNode(
+      value: .cached(value),
+      update: { _ in fatalError() },
+      subgraph: currentSubgraph
+    )
+
+    let id = attributes.insert(node)
+    subgraphs[currentSubgraph].attributes.append(id)
+    return id
+  }
+
   /// Changes the value of an input, invalidating every attribute computed from
   /// it.
   package func setValue<Value>(
