@@ -170,24 +170,14 @@ extension Graph {
 
 extension Graph {
 
-  func attributeID(_ body: some AttributeBody) -> AttributeID {
+  func insertNode(
+    value: AttributeNode.Value = .uninitialized,
+    body: some AttributeBody
+  ) -> AttributeID {
 
     let node = AttributeNode(
-      value: .uninitialized,
+      value: value,
       update: body.update,
-      subgraph: currentSubgraph
-    )
-
-    let id = attributes.insert(node)
-    subgraphs[currentSubgraph].attributes.append(id)
-    return id
-  }
-
-  func attributeID(_ value: Any) -> AttributeID {
-
-    let node = AttributeNode(
-      value: .cached(value),
-      update: { _ in fatalError() },
       subgraph: currentSubgraph
     )
 

@@ -6,7 +6,7 @@ extension Graph {
   /// - Parameter value: The value to insert.
   /// - Returns: The attribute handle to use for future access.
   package func constant<Value>(_ value: Value) -> Constant<Value> {
-    Constant(id: attributeID(ConstantBody(value: value)))
+    Constant(id: insertNode(body: ConstantBody(value: value)))
   }
 }
 

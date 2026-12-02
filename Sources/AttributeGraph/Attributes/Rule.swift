@@ -5,7 +5,7 @@ extension Graph {
   package func rule<Value>(
     _ update: @escaping (Graph) -> Value
   ) -> Rule<Value> {
-    Rule(id: attributeID(RuleBody(compute: update)))
+    Rule(id: insertNode(body: RuleBody(compute: update)))
   }
 }
 

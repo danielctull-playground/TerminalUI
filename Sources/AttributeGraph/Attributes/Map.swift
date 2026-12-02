@@ -7,7 +7,7 @@ extension Graph {
     _ input: repeat each Input,
     transform: @escaping (repeat (each Input).Value) -> Output
   ) -> Map<Output> {
-    Map(id: attributeID(MapBody(input: (repeat each input), transform: transform)))
+    Map(id: insertNode(body: MapBody(input: (repeat each input), transform: transform)))
   }
 }
 
