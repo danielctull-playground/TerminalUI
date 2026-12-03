@@ -19,7 +19,7 @@ public struct ForEach<Data: RandomAccessCollection, ID: Hashable, Content: View>
 extension ForEach: PrimitiveView {
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

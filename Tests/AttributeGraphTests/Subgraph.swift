@@ -11,7 +11,7 @@ struct SubgraphTests {
     let a = graph.constant(1)
     #expect(graph.subgraph(of: a) == graph.root)
 
-    var b: Attribute<Int>!
+    var b: Constant<Int>!
     let subgraph = graph.subgraph {
       b = graph.constant(2)
     }
@@ -38,11 +38,11 @@ struct SubgraphTests {
 
     let graph = Graph()
 
-    var created: Attribute<Int>!
-    var rule: Attribute<Int>!
+    var created: Variable<Int>!
+    var rule: Rule<Int>!
     let subgraph = graph.subgraph {
       rule = graph.rule { graph in
-        created = graph.external(of: Int.self)
+        created = graph.variable(of: Int.self)
         return 1
       }
     }
@@ -138,10 +138,10 @@ struct SubgraphTests {
   @Test func `tearing down a subgraph should remove dependencies from remaining attributes`() {
 
     let graph = Graph()
-    let a = graph.external(of: Int.self)
+    let a = graph.variable(of: Int.self)
     graph.setValue(of: a, to: 1)
 
-    var b: Attribute<Int>!
+    var b: Map<Int>!
     let subgraph = graph.subgraph {
       b = graph.map(a) { $0 * 2 }
     }
@@ -161,10 +161,10 @@ struct SubgraphTests {
   @Test func `tearing down a subgraph should remove edges whose endpoints are both inside it`() {
 
     let graph = Graph()
-    let a = graph.external(of: Int.self)
+    let a = graph.variable(of: Int.self)
     graph.setValue(of: a, to: 1)
 
-    var d: Attribute<Int>!
+    var d: Rule<Int>!
     let subgraph = graph.subgraph {
       let b = graph.map(a) { $0 + 1 }
       let c = graph.map(a) { $0 + 2 }
@@ -195,7 +195,7 @@ struct SubgraphTests {
       let graph = Graph()
       weakGraph = graph
 
-      let a = graph.external(of: Int.self)
+      let a = graph.variable(of: Int.self)
       graph.setValue(of: a, to: 1)
       let b = graph.map(a) { $0 + 1 }
       let c = graph.rule { $0[b] * 2 }
@@ -222,7 +222,7 @@ struct SubgraphTests {
     @Test func `update pass defers invalidation`() {
       
       let graph = Graph()
-      let trigger = graph.external(of: Int.self)
+      let trigger = graph.variable(of: Int.self)
       graph.setValue(of: trigger, to: 1) // gives the pass work to do
       
       let child = graph.subgraph { _ = graph.constant(1) }
@@ -244,7 +244,7 @@ struct SubgraphTests {
 
       let graph = Graph()
 
-      let trigger = graph.external(of: Int.self)
+      let trigger = graph.variable(of: Int.self)
       graph.setValue(of: trigger, to: 1)
 
       let a = graph.subgraph { _ = graph.constant(1) }
@@ -265,7 +265,7 @@ struct SubgraphTests {
     @Test func `update pass tears down an ancestor and a descendant safely`() {
 
       let graph = Graph()
-      let trigger = graph.external(of: Int.self)
+      let trigger = graph.variable(of: Int.self)
       graph.setValue(of: trigger, to: 1)
 
       var inner: Subgraph!
@@ -293,7 +293,7 @@ struct SubgraphTests {
       weak var held: Box?
 
       let subgraph = graph.subgraph {
-        let attribute = graph.external(of: Box.self)
+        let attribute = graph.variable(of: Box.self)
         let box = Box()
         held = box
         graph.setValue(of: attribute, to: box)
@@ -315,13 +315,13 @@ struct SubgraphTests {
       weak var inner: Box?
 
       let subgraph = graph.subgraph {
-        let a = graph.external(of: Box.self)
+        let a = graph.variable(of: Box.self)
         let box = Box()
         outer = box
         graph.setValue(of: a, to: box)
 
         _ = graph.subgraph {
-          let b = graph.external(of: Box.self)
+          let b = graph.variable(of: Box.self)
           let box = Box()
           inner = box
           graph.setValue(of: b, to: box)
@@ -340,16 +340,16 @@ struct SubgraphTests {
 
       let graph = Graph()
 
-      var rule: Attribute<Int>!
+      var rule: Rule<Int>!
       let subgraph = graph.subgraph {
         rule = graph.rule { graph in
-          _ = graph.external(of: Int.self)
+          _ = graph.variable(of: Int.self)
           return 1
         }
       }
 
-      _ = graph[rule] // creates the external during evaluation
-      #expect(graph.attributeCount == 2) // the rule and the external
+      _ = graph[rule] // creates the variable during evaluation
+      #expect(graph.attributeCount == 2) // the rule and the variable
 
       graph.invalidate(subgraph)
       #expect(graph.attributeCount == 0) // both freed
@@ -359,15 +359,15 @@ struct SubgraphTests {
 
       let graph = Graph()
 
-      let mode = graph.external(of: Bool.self)
+      let mode = graph.variable(of: Bool.self)
       graph.setValue(of: mode, to: true)   // does the parent read the child?
 
-      let input = graph.external(of: Int.self)
+      let input = graph.variable(of: Int.self)
       graph.setValue(of: input, to: 1)
 
       // `child` lives in its own subgraph and is only valid while input == 1
       // (models a ForEach row / Optional `.some` branch about to be removed).
-      var child: Attribute<Int>!
+      var child: Rule<Int>!
       let sub = graph.subgraph {
         child = graph.rule { graph in
           precondition(graph[input] == 1, "dead read")

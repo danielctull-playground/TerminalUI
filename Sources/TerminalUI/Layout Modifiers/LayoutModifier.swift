@@ -52,7 +52,7 @@ private struct LayoutModifierView<Content: View, LayoutModifier: TerminalUI.Layo
   }
 
   static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

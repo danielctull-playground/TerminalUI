@@ -5,7 +5,7 @@ public struct EmptyView: PrimitiveView {
   public init() {}
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
     ViewOutputs(

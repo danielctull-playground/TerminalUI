@@ -30,7 +30,7 @@ private struct ModifiedView<Modifier: ViewModifier>: PrimitiveView {
   let modifier: Modifier
 
   static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

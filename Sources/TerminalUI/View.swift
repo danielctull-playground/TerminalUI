@@ -9,13 +9,13 @@ public protocol View {
   @ViewBuilder
   var body: Body { get }
 
-  static func makeView(view: Attribute<Self>, inputs: ViewInputs) -> ViewOutputs
+  static func makeView(view: some Attribute<Self>, inputs: ViewInputs) -> ViewOutputs
 }
 
 extension View {
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

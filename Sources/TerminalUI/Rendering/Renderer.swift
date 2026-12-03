@@ -5,8 +5,8 @@ package struct Renderer<Content: View, Screen: TerminalUI.Screen> {
 
   private let graph: Graph
   private let screen: Screen
-  private let environment: Attribute<EnvironmentValues>
-  private let geometry: Attribute<ViewGeometry>
+  private let environment: Variable<EnvironmentValues>
+  private let geometry: AnyAttribute<ViewGeometry>
   private let outputs: ViewOutputs
 
   init(
@@ -18,12 +18,11 @@ package struct Renderer<Content: View, Screen: TerminalUI.Screen> {
 
     var values = EnvironmentValues()
     values.focusManager = FocusManager(graph: graph)
-    let environment = graph.external(of: EnvironmentValues.self)
-    graph.setValue(of: environment, to: values)
+    let environment = graph.variable(values)
 
-    geometry = graph.map(environment) {
+    geometry = AnyAttribute(graph.map(environment) {
       ViewGeometry(frame: Rect(origin: .origin, size: $0.windowSize.size))
-    }
+    })
 
     let inputs = ViewInputs(
       graph: graph,

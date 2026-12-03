@@ -48,9 +48,9 @@ struct GraphTests {
     #expect(count == 1)
   }
 
-  @Test func `an external has its value supplied from outside`() {
+  @Test func `a variable has its value supplied from outside`() {
     let graph = Graph()
-    let value = graph.external(of: String.self)
+    let value = graph.variable(of: String.self)
 
     graph.setValue(of: value, to: "a")
     #expect(graph[value] == "a")
@@ -59,9 +59,9 @@ struct GraphTests {
     #expect(graph[value] == "b")
   }
 
-  @Test func `an external may be an optional value`() {
+  @Test func `a variable may be an optional value`() {
     let graph = Graph()
-    let value = graph.external(of: Optional<String>.self)
+    let value = graph.variable(of: Optional<String>.self)
 
     graph.setValue(of: value, to: nil)
     #expect(graph[value] == nil)
@@ -70,17 +70,17 @@ struct GraphTests {
     #expect(graph[value] == "b")
   }
 
-  @Test func `an external must have its value set before access`() async {
+  @Test func `a variable must have its value set before access`() async {
     await #expect(processExitsWith: .failure) {
       let graph = Graph()
-      let value = graph.external(of: String.self)
+      let value = graph.variable(of: String.self)
       _ = graph[value]
     }
   }
 
-  @Test func `setting an external updates the attributes computed from it`() {
+  @Test func `setting a variable updates the attributes computed from it`() {
     let graph = Graph()
-    let a = graph.external(of: Int.self)
+    let a = graph.variable(of: Int.self)
     let b = graph.rule { $0[a] * 2 }
 
     graph.setValue(of: a, to: 5)
@@ -93,7 +93,7 @@ struct GraphTests {
   @Test func `a computed attribute recomputes only after its input changes`() {
 
     let graph = Graph()
-    let a = graph.external(of: Int.self)
+    let a = graph.variable(of: Int.self)
 
     var count = 0
     let b = graph.rule { graph in
@@ -126,7 +126,7 @@ struct GraphTests {
   @Test func `setting an input to an equal value invalidates nothing`() {
 
     let graph = Graph()
-    let a = graph.external(of: Int.self)
+    let a = graph.variable(of: Int.self)
 
     var count = 0
     let b = graph.rule { graph in
@@ -153,7 +153,7 @@ struct GraphTests {
   @Test func `an unchanged recomputation stops propagating to its dependents`() {
 
     let graph = Graph()
-    let value = graph.external(of: Int.self)
+    let value = graph.variable(of: Int.self)
     let isPositive = graph.rule { $0[value] > 0 }
     var computes = 0
     let label = graph.rule { graph in
@@ -184,7 +184,7 @@ struct GraphTests {
   @Test func `map transforms one attribute into another`() {
 
     let graph = Graph()
-    let a = graph.external(of: Int.self)
+    let a = graph.variable(of: Int.self)
     let b = graph.map(a) { $0 * 2 }
 
     graph.setValue(of: a, to: 2)
@@ -197,8 +197,8 @@ struct GraphTests {
   @Test func `map transforms two attributes into another`() {
 
     let graph = Graph()
-    let a = graph.external(of: Int.self)
-    let b = graph.external(of: Int.self)
+    let a = graph.variable(of: Int.self)
+    let b = graph.variable(of: Int.self)
     let c = graph.map(a, b) { $0 * $1 }
 
     graph.setValue(of: a, to: 2)
@@ -215,9 +215,9 @@ struct GraphTests {
   @Test func `map transforms three attributes into another`() {
 
     let graph = Graph()
-    let a = graph.external(of: Int.self)
-    let b = graph.external(of: Int.self)
-    let c = graph.external(of: Int.self)
+    let a = graph.variable(of: Int.self)
+    let b = graph.variable(of: Int.self)
+    let c = graph.variable(of: Int.self)
     let d = graph.map(a, b, c) { $0 * $1 * $2 }
 
     graph.setValue(of: a, to: 2)
@@ -238,9 +238,9 @@ struct GraphTests {
   @Test func `recomputing prunes edges to inputs no longer read`() {
 
     let graph = Graph()
-    let useA = graph.external(of: Bool.self)
-    let a = graph.external(of: Int.self)
-    let b = graph.external(of: Int.self)
+    let useA = graph.variable(of: Bool.self)
+    let a = graph.variable(of: Int.self)
+    let b = graph.variable(of: Int.self)
 
     graph.setValue(of: useA, to: true)
     graph.setValue(of: a, to: 1)
@@ -286,12 +286,12 @@ struct GraphTests {
     let graph = Graph()
     let updates = Counter()
 
-    @Test func `writing an external value marks the graph as needing an update`() {
+    @Test func `writing a variable value marks the graph as needing an update`() {
 
       graph.withUpdate(updates.increment)
       #expect(updates.amount == 0)
 
-      let a = graph.external(of: Int.self)
+      let a = graph.variable(of: Int.self)
       graph.withUpdate(updates.increment)
       #expect(updates.amount == 0)
 
@@ -322,7 +322,7 @@ struct GraphTests {
 
     @Test func `the update pass settles the graph after a burst of writes`() {
 
-      let a = graph.external(of: Int.self)
+      let a = graph.variable(of: Int.self)
       graph.setValue(of: a, to: 1)
       graph.setValue(of: a, to: 2)
 
@@ -333,7 +333,7 @@ struct GraphTests {
 
     @Test func `writing an equal value after resolving needs no update`() {
 
-      let a = graph.external(of: Int.self)
+      let a = graph.variable(of: Int.self)
 
       graph.setValue(of: a, to: 1)
       graph.withUpdate(updates.increment)
@@ -359,7 +359,7 @@ struct GraphTests {
 
       let graph = Graph()
 
-      let value = graph.external(of: Int.self)
+      let value = graph.variable(of: Int.self)
       let child = graph.map(value) { $0 * 10 }
 
       // The parent, during its own evaluation, writes the value and then reads
@@ -376,10 +376,10 @@ struct GraphTests {
 
       let graph = Graph()
 
-      let input = graph.external(of: Int.self)
+      let input = graph.variable(of: Int.self)
       graph.setValue(of: input, to: 5)
 
-      let value = graph.external(of: Int.self)   // written by the parent, mid-evaluation
+      let value = graph.variable(of: Int.self)   // written by the parent, mid-evaluation
       let child = graph.map(value) { $0 * 10 }
 
       let parent = graph.rule { graph in

@@ -13,7 +13,7 @@ extension Optional: DynamicView where Wrapped: View {
 
   static func childInfo(
     graph: Graph,
-    view: Attribute<Self>
+    view: some Attribute<Self>
   ) -> ID {
     switch graph[view] {
     case .none: .none
@@ -24,7 +24,7 @@ extension Optional: DynamicView where Wrapped: View {
   static func makeChildView(
     graph: Graph,
     id: ID,
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

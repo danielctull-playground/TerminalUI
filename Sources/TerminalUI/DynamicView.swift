@@ -6,13 +6,13 @@ protocol DynamicView: PrimitiveView {
 
   static func childInfo(
     graph: Graph,
-    view: Attribute<Self>
+    view: some Attribute<Self>
   ) -> ID
 
   static func makeChildView(
     graph: Graph,
     id: ID,
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs
 }
@@ -26,7 +26,7 @@ struct ItemInfo<ID> {
 extension DynamicView {
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

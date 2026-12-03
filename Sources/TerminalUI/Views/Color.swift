@@ -7,13 +7,12 @@ public struct Color: CustomStringConvertible, Equatable, Sendable, PrimitiveView
   let background: GraphicRendition
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 
     unowned let graph = inputs.graph
-    let geometry = graph.external(of: ViewGeometry.self)
-    graph.setValue(of: geometry, to: .zero)
+    let geometry = graph.variable(ViewGeometry.zero)
 
     return ViewOutputs(
       preferenceValues: inputs.graph.constant(.empty),

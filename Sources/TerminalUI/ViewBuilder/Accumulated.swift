@@ -11,7 +11,7 @@ struct Accumulated<A: View, B: View>: PrimitiveView {
   }
 
   static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
     let a = A.makeView(view: inputs.graph.map(view) { $0.a }, inputs: inputs)

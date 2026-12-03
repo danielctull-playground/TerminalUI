@@ -9,13 +9,12 @@ public struct Text: PrimitiveView {
   }
 
   public static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 
     unowned let graph = inputs.graph
-    let geometry = graph.external(of: ViewGeometry.self)
-    graph.setValue(of: geometry, to: .zero)
+    let geometry = graph.variable(ViewGeometry.zero)
 
     return ViewOutputs(
       preferenceValues: inputs.graph.constant(.empty),
@@ -46,7 +45,7 @@ public struct Text: PrimitiveView {
 
   static private func size(
     for proposal: ProposedViewSize,
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> Size {
     let size = proposal.replacingUnspecifiedDimensions()

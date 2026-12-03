@@ -15,7 +15,7 @@ private struct Hidden<Content: View> {
 extension Hidden: PrimitiveView {
 
   static func makeView(
-    view: Attribute<Hidden>,
+    view: some Attribute<Hidden>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 

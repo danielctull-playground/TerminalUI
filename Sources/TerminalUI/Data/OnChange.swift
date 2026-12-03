@@ -42,12 +42,11 @@ private struct OnChange<Content: View, Value: Equatable>: PrimitiveView {
   let action: (Value, Value) -> Void
 
   static func makeView(
-    view: Attribute<Self>,
+    view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
 
-    let observation = inputs.graph.external(of: Observation.self)
-    inputs.graph.setValue(of: observation, to: .uninitialized)
+    let observation = inputs.graph.variable(Observation.uninitialized)
 
     let content = Content.makeView(
       view: inputs.graph.rule { graph in
