@@ -46,7 +46,7 @@ extension ForEach: PrimitiveView {
       let items = container.items
       return ViewOutputs(
         preferenceValues: graph.rule { graph in
-          items.reduce(PreferenceValues { _ in nil }) { result, info in
+          items.reduce(.empty) { result, info in
             PreferenceValues(
               lhs: result,
               rhs: graph[info.outputs.preferenceValues]

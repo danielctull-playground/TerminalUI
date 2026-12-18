@@ -90,9 +90,6 @@ private struct PreferenceReader<
 
 struct PreferenceValues {
   private var values: (any PreferenceKey.Type) -> Any?
-  init(values: @escaping (any PreferenceKey.Type) -> Any?) {
-    self.values = values
-  }
 }
 
 extension PreferenceValues {
