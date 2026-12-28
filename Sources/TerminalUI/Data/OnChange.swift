@@ -31,11 +31,6 @@ extension View {
 
 private struct OnChange<Content: View, Value: Equatable>: PrimitiveView {
 
-  enum Observation {
-    case uninitialized
-    case value(Value)
-  }
-
   let content: Content
   let value: Value
   let initial: Bool
@@ -46,31 +41,15 @@ private struct OnChange<Content: View, Value: Equatable>: PrimitiveView {
     inputs: ViewInputs
   ) -> ViewOutputs {
 
-    let observation = inputs.graph.variable(Observation.uninitialized)
+    let view = inputs.graph.onChange(in: view, of: \.value, initial: \.initial) { view, old, new in
+      view.action(old, new)
+    }
 
     let content = Content.makeView(
-      view: inputs.graph.rule { graph in
-
-        let view = graph[view]
-        let new = view.value
-
-        switch graph[observation] {
-        case .uninitialized:
-          graph.setValue(of: observation, to: .value(new))
-          if view.initial { view.action(new, new) }
-
-        case .value(let old) where old != new:
-          graph.setValue(of: observation, to: .value(new))
-          view.action(old, new)
-
-        case .value:
-          break
-        }
-
-        return view.content
-      },
+      view: inputs.graph.map(view) { $0.content },
       inputs: inputs
     )
+
     return ViewOutputs(
       preferenceValues: content.preferenceValues,
       layoutProxies: content.layoutProxies,
