@@ -62,6 +62,11 @@ private struct PreferenceReader<
   Key: PreferenceKey
 >: PrimitiveView where Key.Value: Equatable {
 
+  enum Observation {
+    case uninitialized
+    case value(Key.Value)
+  }
+
   let content: Content
   let key: Key.Type
   let action: (Key.Value) -> Void
@@ -70,14 +75,33 @@ private struct PreferenceReader<
     view: some Attribute<Self>,
     inputs: ViewInputs
   ) -> ViewOutputs {
+
+    let observation = inputs.graph.variable(Observation.uninitialized)
+
     let content = Content.makeView(
       view: inputs.graph.map(view) { $0.content },
       inputs: inputs
     )
+
     return ViewOutputs(
       preferenceValues: inputs.graph.rule { graph in
+
         let preferenceValues = graph[content.preferenceValues]
-        graph[view].action(preferenceValues[Key.self] ?? Key.defaultValue)
+        let new = preferenceValues[Key.self] ?? Key.defaultValue
+
+        switch graph[observation] {
+        case .uninitialized:
+          graph.setValue(of: observation, to: .value(new))
+          graph[view].action(new)
+
+        case .value(let old) where old != new:
+          graph.setValue(of: observation, to: .value(new))
+          graph[view].action(new)
+
+        case .value:
+          break
+        }
+
         return preferenceValues
       },
       layoutProxies: content.layoutProxies,
@@ -90,9 +114,6 @@ private struct PreferenceReader<
 
 struct PreferenceValues {
   private var values: (any PreferenceKey.Type) -> Any?
-  init(values: @escaping (any PreferenceKey.Type) -> Any?) {
-    self.values = values
-  }
 }
 
 extension PreferenceValues {

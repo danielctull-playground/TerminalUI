@@ -21,6 +21,48 @@ struct PreferenceTests {
 
   private let screen = TestScreen(width: 7, height: 1)
 
+  @Test func `onPreferenceChange action triggers only when value is different`() {
+
+    struct WindowSizeKey: PreferenceKey {
+      static var defaultValue: WindowSize { .zero }
+      static func reduce(value: inout WindowSize, nextValue: () -> WindowSize) {
+        value = nextValue()
+      }
+    }
+
+    struct TestView: View {
+      @Environment(\.windowSize) var windowSize
+      let action: (WindowSize) -> Void
+      var body: some View {
+        Text("x")
+          .preference(key: WindowSizeKey.self, value: windowSize)
+          .onPreferenceChange(WindowSizeKey.self, perform: action)
+      }
+    }
+
+    var sizes: [WindowSize] = []
+    let content = TestView { sizes.append($0) }
+    let renderer = Renderer(screen: screen, content: content)
+
+    let first = WindowSize(size: Size(width: 1, height: 1))
+    let second = WindowSize(size: Size(width: 2, height: 2))
+
+    renderer.render(event: first)
+    #expect(sizes == [first])
+
+    renderer.render(event: first)
+    #expect(sizes == [first])
+
+    renderer.render(event: second)
+    #expect(sizes == [first, second])
+
+    renderer.render(event: second)
+    #expect(sizes == [first, second])
+
+    renderer.render(event: first)
+    #expect(sizes == [first, second, first])
+  }
+
   @Suite struct `Reader` {
 
     private let screen = TestScreen(width: 7, height: 1)
