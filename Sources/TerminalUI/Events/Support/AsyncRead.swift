@@ -29,9 +29,25 @@ struct AsyncRead: AsyncSequence, Sendable {
 
         // Repeat if we fill up the buffer, to read all available byes.
         repeat {
+
           count = read(fileHandle.fileDescriptor, &buffer, size)
-          guard count > 0 else { break }
-          bytes.append(contentsOf: buffer.prefix(count))
+
+          switch count {
+
+          case 0: // EOF
+            if !bytes.isEmpty {
+              continuation.yield(bytes)
+            }
+            source.cancel()
+            continuation.finish()
+            return
+
+          case ..<0: // EINTR, EAGAIN
+            break
+
+          default:
+            bytes.append(contentsOf: buffer.prefix(count))
+          }
         } while count == size
 
         guard !bytes.isEmpty else { return }
