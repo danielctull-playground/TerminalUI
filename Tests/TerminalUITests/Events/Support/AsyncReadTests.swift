@@ -27,9 +27,14 @@ struct AsyncReadTests {
 
   @Test(.timeLimit(.minutes(1)))
   func `the byte stream finishes when the input reaches EOF`() async {
-    // /dev/null reads return 0 bytes immediately: permanent EOF.
-    let fd = open("/dev/null", O_RDONLY)
-    let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
+
+    var fds: [Int32] = [-1, -1]
+    pipe(&fds)
+    let read = fds[0]
+    let write = fds[1]
+
+    close(write)
+    let handle = FileHandle(fileDescriptor: read)
     for await _ in AsyncRead(fileHandle: handle) {}
   }
 }
