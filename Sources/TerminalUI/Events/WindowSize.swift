@@ -6,8 +6,11 @@ extension EnvironmentValues {
   @Entry fileprivate(set) var windowSize = WindowSize.zero
 }
 
-struct WindowSize: Equatable {
+package struct WindowSize: Equatable {
   let size: Size
+  package init(size: Size) {
+    self.size = size
+  }
 }
 
 extension WindowSize {
@@ -16,7 +19,7 @@ extension WindowSize {
 
 extension WindowSize: Event {
 
-  func updateEnvironment(_ environment: inout EnvironmentValues) {
+  package func updateEnvironment(_ environment: inout EnvironmentValues) {
     environment.windowSize = self
   }
 }

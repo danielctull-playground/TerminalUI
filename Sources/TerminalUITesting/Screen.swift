@@ -1,4 +1,4 @@
-@testable import TerminalUI
+import TerminalUI
 
 extension Screen {
 
